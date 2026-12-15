@@ -9,7 +9,7 @@ public:
         int end = n- 1;
         while(st <= end){
             int mid = st + (end - st) / 2;
-
+            
             if(mid == 0 && a[0] != a[1]) return a[mid];
             if(mid == n -1 && a[n - 1] != a[n - 2]) return a[mid];
 
@@ -34,5 +34,7 @@ public:
             }
         }
         return -1;
+            
+        
     }
 };
