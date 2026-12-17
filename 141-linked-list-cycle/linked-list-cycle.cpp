@@ -11,6 +11,7 @@ public:
     bool hasCycle(ListNode *head) {
         ListNode* fast = head;
         ListNode* slow = head;
+        
 
         while(fast != NULL && fast->next != NULL){
             slow =slow ->next;
@@ -18,6 +19,7 @@ public:
 
             if(slow == fast){
                 return true;
+                break;
             }
         }
         return false;
