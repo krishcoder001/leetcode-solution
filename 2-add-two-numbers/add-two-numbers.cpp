@@ -21,7 +21,7 @@ public:
        while(temp1 != NULL || temp2 != NULL || carry != 0){
             int sum = carry;
             if(temp1){
-                sum+= + temp1->val;
+                sum+= temp1->val;
                 
                 temp1 = temp1->next;
             }
