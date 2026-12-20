@@ -10,31 +10,36 @@
  */
 class Solution {
 public:
-    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        ListNode* dummyHead = new ListNode(0); // Dummy node to simplify result list construction
-        ListNode* current = dummyHead;
-        int carry = 0;
-        
-        while (l1 != nullptr || l2 != nullptr || carry != 0) {
+    ListNode* addTwoNumbers(ListNode* head1, ListNode* head2) {
+       ListNode* dummy = new ListNode(-1);
+       ListNode* curr = dummy;
+       ListNode* temp1 = head1;
+
+       ListNode* temp2 = head2;
+       int carry = 0;
+
+       while(temp1 != NULL || temp2 != NULL || carry != 0){
             int sum = carry;
-            
-            if (l1 != nullptr) {
-                sum += l1->val;
-                l1 = l1->next;
+            if(temp1){
+                sum+= + temp1->val;
+                
+                temp1 = temp1->next;
             }
+            if(temp2){
+                sum += + temp2->val;
+                temp2 = temp2->next;
             
-            if (l2 != nullptr) {
-                sum += l2->val;
-                l2 = l2->next;
             }
-            
-            carry = sum / 10; // Calculate new carry
-            current->next = new ListNode(sum % 10); // Create new node for the digit
-            current = current->next; // Advance the pointer
-        }
+            ListNode* newnode = new ListNode(sum % 10);
+            carry = sum / 10;
+
+            curr->next = newnode;
+            curr = curr->next;    
+       }
+       
         
-        ListNode* result = dummyHead->next;
-        delete dummyHead; // Clean up memory
-        return result;
+
+       
+        return dummy->next;
     }
 };
