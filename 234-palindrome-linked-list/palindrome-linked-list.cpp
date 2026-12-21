@@ -45,14 +45,7 @@ public:
         }
 
         // 4. Optional: restore the second half
-        curr = prev;
-        prev = nullptr;
-        while (curr) {
-            ListNode* nextNode = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = nextNode;
-        }
+        
 
         return isPal;
     }
