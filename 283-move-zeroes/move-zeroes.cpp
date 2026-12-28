@@ -1,15 +1,15 @@
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
-        int insertpos = 0;
-
-        for(int i = 0; i< nums.size(); i++){
-            if(nums[i] != 0){
-                if(insertpos != i){
-                    swap(nums[insertpos] , nums[i]);
-                }
-                insertpos++;
+       int j = 0;
+        // move all the nonzero elements advance
+        for (int i = 0; i < nums.size(); i++) {
+            if (nums[i] != 0) {
+                nums[j++] = nums[i];
             }
+        }
+        for (;j < nums.size(); j++) {
+            nums[j] = 0;
         }
     }
 };
