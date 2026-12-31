@@ -5,8 +5,8 @@ public:
         int zeros = 0;
         int maxLen = 0;
 
-        for (int right = 0; right < nums.size(); right++) {
-            if (nums[right] == 0) {
+        for (int i = 0; i < nums.size(); i++) {
+            if (nums[i] == 0) {
                 zeros++;
             }
 
@@ -19,7 +19,7 @@ public:
             }
 
             // Window [left, right] is guaranteed to be valid here
-            maxLen = max(maxLen, right - left + 1);
+            maxLen = max(maxLen, i - left + 1);
         }
 
         return maxLen;
